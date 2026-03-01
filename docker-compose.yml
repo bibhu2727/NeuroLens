@@ -1,0 +1,26 @@
+version: "3.8"
+
+services:
+  # Streamlit Analytics Dashboard
+  dashboard:
+    build: .
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./sessions.db:/app/sessions.db
+      - ./reports:/app/reports
+    environment:
+      - ALERT_EMAIL_FROM=${ALERT_EMAIL_FROM:-}
+      - ALERT_EMAIL_PASSWORD=${ALERT_EMAIL_PASSWORD:-}
+      - ALERT_EMAIL_TO=${ALERT_EMAIL_TO:-}
+    restart: unless-stopped
+
+  # FastAPI REST API
+  api:
+    build: .
+    command: [ "uvicorn", "api:app", "--host", "0.0.0.0", "--port", "8000" ]
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./sessions.db:/app/sessions.db
+    restart: unless-stopped

@@ -1,0 +1,2 @@
+session_duration,total_blinks,blinks_per_minute,avg_attention_score,avg_ear,focused_time,inattentive_time,drowsy_time,drowsy_episodes,phone_time,phone_episodes,focus_percentage,attention,focus_ratio,drowsy_penalty,phone_penalty,blink_health,grade,productivity_score,date
+107.6,7,3.9,38.7,0.237,0.0,86.3,10.7,1,9.9,1,0.0,38.7,0.0,60.2,64.4,39.0,F,37.2,2026-02-22T18:35:58.844912
